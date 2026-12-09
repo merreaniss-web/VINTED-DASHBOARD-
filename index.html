@@ -1,15 +1,132 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17251f"><title>Vinted Business Dashboard</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
-<aside id="side"><div class="brand"><b>VB</b><span>VINTED BUSINESS<small>Gestion de votre activité</small></span></div><nav>
-<button class="active" data-page="dashboard">▦ Tableau de bord</button><button data-page="stock">▣ Stock & articles</button><button data-page="sales">↗ Ventes</button><button data-page="orders">□ Commandes</button><button data-page="labels">▤ Bordereaux</button><button data-page="expenses">€ Achats & dépenses</button><button data-page="stats">◷ Statistiques</button><button data-page="team">♙ Équipe</button><button data-page="settings">⚙ Réglages & sauvegarde</button></nav><small class="foot">Mode gestion manuel<br>Aucune connexion automatisée à Vinted</small></aside>
-<div class="main"><header><button id="menu">☰</button><div><b id="heading">Tableau de bord</b><small id="date"></small></div><button class="primary" id="quick">+ Ajouter une vente</button></header><main>
-<section id="dashboard" class="page active"><div class="hero"><span>ESPACE DE PILOTAGE<h1>Votre activité, en un coup d'œil.</h1><p>Suivez vos articles, ventes, commandes et rentabilité.</p></span><b id="longdate"></b></div><div class="kpis"><article>Chiffre d'affaires<strong id="revenue">0 €</strong><small>Ventes enregistrées</small></article><article>Bénéfice estimé<strong id="profit">0 €</strong><small>Après coût d'achat saisi</small></article><article>Articles disponibles<strong id="available">0</strong><small>En attente de vente</small></article><article>Commandes à traiter<strong id="pending">0</strong><small>À préparer ou prêtes</small></article></div><div class="columns"><div class="card"><h2>Activité récente</h2><div id="recent" class="empty">Aucune vente pour le moment.</div></div><div class="card"><h2>À faire</h2><div id="todo"></div></div></div><div class="card"><h2>Répartition du stock</h2><div id="bars"></div></div><div class="notice">Outil indépendant : saisissez vos données et effectuez les publications, ventes et téléchargements depuis Vinted vous-mêmes. Aucun robot, scraping ou accès non autorisé.</div></section>
-<section id="stock" class="page"><div class="head"><div><h1>Stock & articles</h1><p>Référencez chaque vêtement, son coût d'achat et son emplacement.</p></div><button class="primary" id="newItem">+ Ajouter un article</button></div><div class="filters"><input id="stockQ" placeholder="Rechercher un article…"><select id="stockF"><option value="all">Tous les articles</option><option value="draft">À préparer</option><option value="listed">En vente</option><option value="sold">Vendu</option><option value="archived">Archivé</option></select></div><div id="stockList"></div></section>
-<section id="sales" class="page"><div class="head"><div><h1>Ventes</h1><p>Enregistrez les ventes et calculez vos marges estimées.</p></div><button class="primary" id="newSale">+ Enregistrer une vente</button></div><input id="salesQ" placeholder="Rechercher une vente…"><div id="salesList"></div></section>
-<section id="orders" class="page"><div class="head"><div><h1>Commandes</h1><p>Suivez la préparation des colis et répartissez le travail.</p></div><button class="primary" id="newOrder">+ Nouvelle commande</button></div><div class="filters"><input id="ordersQ" placeholder="Article, acheteur, référence…"><select id="ordersF"><option value="all">Tous les statuts</option><option value="todo">À préparer</option><option value="ready">Prête à expédier</option><option value="sent">Expédiée</option><option value="done">Terminée</option></select></div><div id="ordersList"></div></section>
-<section id="labels" class="page"><div class="head"><div><h1>Bordereaux</h1><p>Importez les PDF téléchargés depuis Vinted et imprimez-les.</p></div></div><div class="card"><h2>Importer des bordereaux PDF</h2><p>Les fichiers restent enregistrés dans le navigateur de cet appareil.</p><input type="file" id="pdfs" accept=".pdf,application/pdf" multiple></div><div id="labelsList"></div><div class="notice">Téléchargez les bordereaux depuis Vinted. L'application ne crée ni ne modifie les étiquettes transporteur.</div></section>
-<section id="expenses" class="page"><div class="head"><div><h1>Achats & dépenses</h1><p>Suivez achats Emmaüs, emballages, déplacements et autres frais.</p></div><button class="primary" id="newExpense">+ Ajouter une dépense</button></div><div class="kpis two"><article>Total dépenses<strong id="expenseTotal">0 €</strong></article><article>Achats vêtements<strong id="purchaseTotal">0 €</strong></article></div><div id="expensesList"></div></section>
-<section id="stats" class="page"><div class="head"><div><h1>Statistiques</h1><p>Analysez vos résultats à partir des informations saisies.</p></div></div><div class="kpis"><article>Chiffre d'affaires<strong id="sRevenue">0 €</strong></article><article>Coût d'achat vendu<strong id="sCost">0 €</strong></article><article>Marge brute estimée<strong id="sMargin">0 €</strong></article><article>Panier moyen<strong id="average">0 €</strong></article></div><div class="columns"><div class="card"><h2>Ventes des six derniers mois</h2><div id="chart" class="chart"></div></div><div class="card"><h2>Performance par membre</h2><div id="members"></div></div></div><p class="muted">Estimations de gestion : ne remplacent pas la comptabilité officielle ni le calcul des frais réellement prélevés par les plateformes.</p></section>
-<section id="team" class="page"><h1>Équipe</h1><p>Définissez les deux personnes qui gèrent l'activité.</p><div class="card form"><label>Membre 1<input id="m1" placeholder="Prénom / nom"></label><label>Membre 2<input id="m2" placeholder="Prénom / nom"></label><button class="primary" id="saveTeam">Enregistrer l'équipe</button></div><div class="notice">Dans cette version, les noms servent à attribuer les opérations localement. Pas encore de comptes sécurisés ni de synchronisation multi-appareils.</div></section>
-<section id="settings" class="page"><h1>Réglages & sauvegarde</h1><div class="card form"><label>Nom de l'activité<input id="business" placeholder="Nom de votre boutique"></label><button class="primary" id="saveSettings">Enregistrer</button></div><div class="card"><h2>Sauvegarde et transfert</h2><p>Exportez régulièrement vos données puis importez le fichier sur l'autre appareil.</p><button class="secondary" id="export">Exporter la sauvegarde JSON</button><label class="secondary file">Importer une sauvegarde JSON<input type="file" id="import" accept=".json"></label></div><div class="card"><h2>Réinitialisation</h2><button class="danger" id="reset">Tout effacer</button></div></section>
-</main><footer>Vinted Business Dashboard · Version 1.0 · Outil indépendant</footer></div>
-<dialog id="dlg"><form id="form" method="dialog"><div class="modalhead"><h2 id="modalTitle"></h2><button value="cancel" class="x">×</button></div><div id="fields" class="form"></div><div class="actions"><button value="cancel" class="secondary">Annuler</button><button id="save" value="default" class="primary">Enregistrer</button></div></form></dialog><div id="toast"></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#18251f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Gestion de stock, ventes, commandes et rentabilité pour votre activité de seconde main.">
+  <title>Vinted Business — Gestion</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="side" class="sidebar">
+    <a class="brand" href="#dashboard" aria-label="Accueil Vinted Business">
+      <span class="brand-mark">vb</span>
+      <span class="brand-copy"><strong>VINTED BUSINESS</strong><small>Gestion commerciale</small></span>
+    </a>
+    <div class="nav-label">ESPACE DE TRAVAIL</div>
+    <nav aria-label="Navigation principale">
+      <button type="button" class="nav-link active" data-page="dashboard"><span class="nav-icon">◫</span>Vue d’ensemble</button>
+      <button type="button" class="nav-link" data-page="stock"><span class="nav-icon">▦</span>Stock & articles</button>
+      <button type="button" class="nav-link" data-page="sales"><span class="nav-icon">↗</span>Ventes</button>
+      <button type="button" class="nav-link" data-page="orders"><span class="nav-icon">□</span>Commandes</button>
+      <button type="button" class="nav-link" data-page="labels"><span class="nav-icon">▤</span>Bordereaux</button>
+      <button type="button" class="nav-link" data-page="expenses"><span class="nav-icon">€</span>Achats & dépenses</button>
+      <button type="button" class="nav-link" data-page="stats"><span class="nav-icon">⌁</span>Statistiques</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button type="button" class="nav-link" data-page="team"><span class="nav-icon">♙</span>Équipe</button>
+      <button type="button" class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>Paramètres</button>
+      <div class="sidebar-note"><span class="live-dot"></span><span id="sidebarSyncText">Enregistrement local actif</span></div>
+      <small class="sidebar-version">VINTED BUSINESS · 2.0</small>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menu" class="icon-button menu-button" aria-label="Ouvrir le menu">☰</button>
+        <div><div class="eyebrow" id="date"></div><h1 id="heading">Vue d’ensemble</h1></div>
+      </div>
+      <div class="topbar-actions">
+        <div id="syncPill" class="sync-pill local"><span class="sync-dot"></span><span id="syncText">Mode local</span></div>
+        <button class="button button-primary" id="quick">＋ Nouvelle vente</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section id="dashboard" class="page active">
+        <div class="welcome-row">
+          <div><div class="eyebrow">PILOTAGE DE L’ACTIVITÉ</div><h2>Votre activité, en un coup d’œil.</h2><p>Les indicateurs sont calculés à partir des informations enregistrées.</p></div>
+          <div class="today-card"><span>Aujourd’hui</span><strong id="longdate"></strong></div>
+        </div>
+        <div class="kpis">
+          <article class="kpi-card"><div class="kpi-top"><span>Chiffre d’affaires</span><span class="kpi-icon">€</span></div><strong id="revenue">0 €</strong><small>Ventes enregistrées</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Marge estimée</span><span class="kpi-icon">↗</span></div><strong id="profit">0 €</strong><small>Après coût d’achat renseigné</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Articles en stock</span><span class="kpi-icon">▦</span></div><strong id="available">0</strong><small>À publier ou en vente</small></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Colis à traiter</span><span class="kpi-icon">□</span></div><strong id="pending">0</strong><small>Préparation nécessaire</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Activité récente</h3><p>Dernières ventes enregistrées</p></div><button class="text-button" data-goto="sales">Voir les ventes →</button></div><div id="recent" class="empty-state">Aucune vente pour le moment.</div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>À faire</h3><p>Suivi opérationnel</p></div></div><div id="todo" class="task-list"></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>État du stock</h3><p>Répartition par étape de traitement</p></div><button class="text-button" data-goto="stock">Gérer le stock →</button></div><div id="bars" class="status-summary"></div></article>
+        <div class="footnote-box">Les opérations Vinted restent manuelles tant qu’aucune intégration officielle n’est activée. L’application ne récupère pas vos annonces ni vos commandes par robot.</div>
+      </section>
+
+      <section id="stock" class="page">
+        <div class="section-heading"><div><div class="eyebrow">CATALOGUE</div><h2>Stock & articles</h2><p>Retrouvez chaque pièce grâce à sa photo, sa référence et son statut.</p></div><button class="button button-primary" id="newItem">＋ Ajouter un article</button></div>
+        <div class="filter-bar"><input id="stockQ" class="search-input" placeholder="Rechercher un article, une marque, une référence…"><select id="stockF" class="filter-select"><option value="all">Tous les statuts</option><option value="to_post">À poster</option><option value="for_sale">Posté / en vente</option><option value="to_pack">Colis à faire</option><option value="shipped">Colis expédié</option><option value="sold">Vendu</option><option value="paid">Argent reçu</option><option value="archived">Archivé</option></select></div>
+        <div id="stockList" class="product-grid"></div>
+      </section>
+
+      <section id="sales" class="page">
+        <div class="section-heading"><div><div class="eyebrow">ENCAISSEMENTS</div><h2>Ventes</h2><p>Historique des ventes et marges estimées.</p></div><button class="button button-primary" id="newSale">＋ Enregistrer une vente</button></div>
+        <input id="salesQ" class="search-input full-search" placeholder="Rechercher une vente ou une référence…"><div id="salesList" class="record-list"></div>
+      </section>
+
+      <section id="orders" class="page">
+        <div class="section-heading"><div><div class="eyebrow">PRÉPARATION & EXPÉDITION</div><h2>Commandes</h2><p>Suivez chaque colis jusqu’à la réception du paiement.</p></div><button class="button button-primary" id="newOrder">＋ Nouvelle commande</button></div>
+        <div class="filter-bar"><input id="ordersQ" class="search-input" placeholder="Article, acheteur, référence…"><select id="ordersF" class="filter-select"><option value="all">Tous les statuts</option><option value="to_pack">Colis à faire</option><option value="shipped">Colis expédié</option><option value="sold">Vendu</option><option value="paid">Argent reçu</option></select></div><div id="ordersList" class="record-list"></div>
+      </section>
+
+      <section id="labels" class="page">
+        <div class="section-heading"><div><div class="eyebrow">DOCUMENTS</div><h2>Bordereaux</h2><p>Centralisez les PDF téléchargés depuis Vinted.</p></div></div>
+        <article class="panel upload-panel"><div class="upload-symbol">↥</div><div><h3>Importer des bordereaux PDF</h3><p>Les fichiers sont conservés sur cet appareil et peuvent être synchronisés dans votre espace cloud privé.</p><label class="button button-secondary file-button">Choisir des PDF<input type="file" id="pdfs" accept=".pdf,application/pdf" multiple></label></div></article>
+        <div id="labelsList" class="record-list"></div><div class="footnote-box">Les bordereaux sont des documents contenant des données personnelles. Ils sont stockés dans un espace privé lorsqu’une synchronisation cloud est configurée.</div>
+      </section>
+
+      <section id="expenses" class="page">
+        <div class="section-heading"><div><div class="eyebrow">SUIVI FINANCIER</div><h2>Achats & dépenses</h2><p>Gardez une trace des dépenses liées à votre activité.</p></div><button class="button button-primary" id="newExpense">＋ Ajouter une dépense</button></div>
+        <div class="kpis two"><article class="kpi-card"><div class="kpi-top"><span>Total des dépenses</span><span class="kpi-icon">€</span></div><strong id="expenseTotal">0 €</strong></article><article class="kpi-card"><div class="kpi-top"><span>Achats de vêtements</span><span class="kpi-icon">▦</span></div><strong id="purchaseTotal">0 €</strong></article></div><div id="expensesList" class="record-list"></div>
+      </section>
+
+      <section id="stats" class="page">
+        <div class="section-heading"><div><div class="eyebrow">ANALYSE</div><h2>Statistiques</h2><p>Indicateurs calculés à partir de vos ventes et dépenses saisies.</p></div></div>
+        <div class="kpis"><article class="kpi-card"><div class="kpi-top"><span>Chiffre d’affaires</span></div><strong id="sRevenue">0 €</strong></article><article class="kpi-card"><div class="kpi-top"><span>Coût d’achat vendu</span></div><strong id="sCost">0 €</strong></article><article class="kpi-card"><div class="kpi-top"><span>Marge brute estimée</span></div><strong id="sMargin">0 €</strong></article><article class="kpi-card"><div class="kpi-top"><span>Panier moyen</span></div><strong id="average">0 €</strong></article></div>
+        <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><h3>Ventes des six derniers mois</h3><p>Chiffre d’affaires par mois</p></div></div><div id="chart" class="chart"></div></article><article class="panel"><div class="panel-heading"><div><h3>Performance par membre</h3><p>Ventes enregistrées par responsable</p></div></div><div id="members"></div></article></div><p class="muted">Ces estimations ne remplacent pas une comptabilité officielle. Les frais de plateforme, remboursements et charges ne sont inclus que s’ils sont saisis.</p>
+      </section>
+
+      <section id="team" class="page">
+        <div class="section-heading"><div><div class="eyebrow">COLLABORATION</div><h2>Équipe</h2><p>Deux personnes peuvent gérer le même espace depuis plusieurs appareils.</p></div></div>
+        <article class="panel form-panel"><div class="form-grid"><label>Nom du membre 1<input id="m1" placeholder="Prénom / nom"></label><label>Nom du membre 2<input id="m2" placeholder="Prénom / nom"></label></div><button class="button button-primary" id="saveTeam">Enregistrer l’équipe</button></article>
+        <div class="footnote-box">Les noms attribuent les opérations. Pour que les deux téléphones partagent les mêmes données en temps réel, chaque personne doit se connecter avec son propre compte au même espace cloud.</div>
+      </section>
+
+      <section id="settings" class="page">
+        <div class="section-heading"><div><div class="eyebrow">PRÉFÉRENCES & PROTECTION</div><h2>Paramètres</h2><p>Sauvegarde automatique, accès partagé et sécurité.</p></div></div>
+        <article class="panel"><div class="panel-heading"><div><h3>Sauvegarde automatique</h3><p>Une copie locale est créée automatiquement après vos modifications.</p></div><span class="status-chip positive" id="backupStatus">Active</span></div><div class="settings-line"><div><strong>Dernière sauvegarde locale</strong><small id="lastBackup">En attente de la première sauvegarde…</small></div><button class="button button-secondary" id="backupNow">Sauvegarder maintenant</button></div><div id="backupList" class="backup-list"></div><div class="settings-actions"><button class="button button-secondary" id="export">Exporter une sauvegarde</button><label class="button button-secondary file-button">Importer une sauvegarde<input type="file" id="import" accept=".json,application/json"></label></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Synchronisation entre téléphones</h3><p>Connexion sécurisée à votre espace Supabase. Les deux membres utilisent le même identifiant d’espace.</p></div><span class="status-chip" id="cloudStatus">Non configurée</span></div>
+          <div class="form-grid cloud-config"><label>URL du projet Supabase<input id="cloudUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="url"></label><label>Clé publique anon / publishable<input id="cloudKey" type="password" placeholder="Clé publique du projet" autocomplete="off"></label><label class="wide-field">Identifiant de l’espace partagé<input id="workspaceId" placeholder="UUID de l’espace de travail" autocomplete="off"></label></div>
+          <div class="form-grid cloud-login"><label>E-mail du compte<input id="cloudEmail" type="email" placeholder="adresse@email.com" autocomplete="email"></label><label>Mot de passe<input id="cloudPassword" type="password" placeholder="Mot de passe du compte" autocomplete="current-password"></label></div>
+          <div class="settings-actions"><button class="button button-secondary" id="saveCloudConfig">Enregistrer la configuration</button><button class="button button-primary" id="connectCloud">Se connecter et synchroniser</button><button class="button button-danger" id="disconnectCloud" hidden>Déconnexion</button></div>
+          <p id="cloudMessage" class="helper-text">La synchronisation multi-appareils nécessite de créer votre projet Supabase et d’exécuter le script SQL fourni avec cette version.</p>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><h3>Nom de l’activité</h3><p>Personnalisez votre espace de gestion.</p></div></div><div class="settings-line"><input id="business" placeholder="Nom de votre boutique"><button class="button button-secondary" id="saveSettings">Enregistrer</button></div></article>
+        <article class="panel danger-panel"><div class="panel-heading"><div><h3>Réinitialiser les données de cet appareil</h3><p>Cette opération est définitive pour les données locales de ce navigateur. Elle ne supprime pas automatiquement les données cloud.</p></div></div><button type="button" class="button button-danger" id="reset">Effacer les données locales</button></article>
+      </section>
+    </main>
+    <footer>VINTED BUSINESS · Gestion indépendante · Version 2.0</footer>
+  </div>
+
+  <dialog id="dlg" class="modal"><form id="form"><div class="modal-head"><div><div class="eyebrow">GESTION DES DONNÉES</div><h2 id="modalTitle"></h2></div><button type="button" value="cancel" class="icon-button close-modal" id="closeModal" aria-label="Fermer">×</button></div><div id="fields" class="form-grid modal-fields"></div><div class="modal-actions"><button type="button" class="button button-secondary" id="cancelModal">Annuler</button><button type="submit" class="button button-primary" id="save">Enregistrer</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
