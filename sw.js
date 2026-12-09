@@ -1,4 +1,4 @@
-const CACHE = 'vinted-business-v2-20261209';
+const CACHE = 'vinted-business-v2-1-20261209';
 const CORE = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

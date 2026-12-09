@@ -443,14 +443,30 @@ async function activateCloudSession(user, config) {
   render();
   $('#cloudPassword').value = '';
 }
+let supabaseSdkPromise = null;
+function loadSupabaseSdk() {
+  if (window.supabase?.createClient) return Promise.resolve(true);
+  if (supabaseSdkPromise) return supabaseSdkPromise;
+  supabaseSdkPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    script.async = true;
+    script.onload = () => window.supabase?.createClient ? resolve(true) : reject(new Error('SDK Supabase chargé mais indisponible.'));
+    script.onerror = () => reject(new Error('Impossible de charger Supabase. Vérifiez votre connexion Internet ou réessayez.'));
+    document.head.appendChild(script);
+  }).catch(error => { supabaseSdkPromise = null; throw error; });
+  return supabaseSdkPromise;
+}
+
 async function connectCloud() {
   const config = readCloudConfig();
   const email = $('#cloudEmail').value.trim();
   const password = $('#cloudPassword').value;
   if (!config.url || !config.anonKey || !config.workspaceId) return toast('Enregistrez d’abord les trois informations du projet Supabase.');
   if (!email || !password) return toast('Saisissez l’e-mail et le mot de passe du compte.');
-  if (!window.supabase?.createClient) return toast('Le module Supabase n’a pas pu être chargé. Vérifiez la connexion Internet.');
   try {
+    updateCloudUi('syncing', 'Chargement du service de synchronisation…');
+    await loadSupabaseSdk();
     updateCloudUi('syncing', 'Connexion au compte et vérification de l’espace partagé…');
     supabaseClient = window.supabase.createClient(config.url, config.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     const { data: authData, error: authError } = await supabaseClient.auth.signInWithPassword({ email, password });
@@ -467,7 +483,8 @@ async function connectCloud() {
 }
 async function resumeCloudSession() {
   const config = readCloudConfig();
-  if (!config.url || !config.anonKey || !config.workspaceId || !window.supabase?.createClient) return;
+  if (!config.url || !config.anonKey || !config.workspaceId) return;
+  try { await loadSupabaseSdk(); } catch (error) { updateCloudUi('error', error.message); return; }
   try {
     supabaseClient = window.supabase.createClient(config.url, config.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     const { data, error } = await supabaseClient.auth.getSession();
@@ -581,8 +598,18 @@ $('#form').addEventListener('submit', async event => {
   } catch (error) { console.error(error); toast(`Enregistrement impossible : ${error.message || 'erreur inattendue'}`); }
   finally { $('#save').disabled = false; $('#save').textContent = 'Enregistrer'; }
 });
-function closeModal() { if ($('#dlg').open) $('#dlg').close(); modalCallback = null; pendingPhotoBlob = null; }
-$('#closeModal').onclick = closeModal; $('#cancelModal').onclick = closeModal;
+function closeModal() {
+  const dialog = $('#dlg');
+  if (dialog?.open) dialog.close();
+  modalCallback = null;
+  pendingPhotoBlob = null;
+  photoProcessing = Promise.resolve();
+  photoSelectionToken++;
+}
+$('#closeModal').addEventListener('click', event => { event.preventDefault(); closeModal(); });
+$('#cancelModal').addEventListener('click', event => { event.preventDefault(); closeModal(); });
+$('#dlg').addEventListener('cancel', event => { event.preventDefault(); closeModal(); });
+$('#dlg').addEventListener('click', event => { if (event.target === $('#dlg')) closeModal(); });
 
 async function compressPhoto(file) {
   if (!file || !file.type.startsWith('image/')) throw new Error('Choisissez un fichier image valide.');
@@ -814,3 +841,12 @@ loadSettings(); loadCloudSettings(); updateCloudUi('local'); render(); renderBac
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Service worker non enregistré', error)));
   }
 })();
+
+window.addEventListener('error', event => {
+  console.error('Erreur de l’application', event.error || event.message);
+  toast('Une erreur est survenue. Rechargez la page ; vos dernières données sauvegardées restent disponibles.');
+});
+window.addEventListener('unhandledrejection', event => {
+  console.error('Opération interrompue', event.reason);
+  toast('Une opération n’a pas abouti. Vérifiez votre connexion puis réessayez.');
+});

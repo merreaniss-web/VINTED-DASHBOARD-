@@ -40,12 +40,12 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-left">
-        <button id="menu" class="icon-button menu-button" aria-label="Ouvrir le menu">☰</button>
+        <button id="menu" class="icon-button menu-button" aria-label="Ouvrir le menu" type="button">☰</button>
         <div><div class="eyebrow" id="date"></div><h1 id="heading">Vue d’ensemble</h1></div>
       </div>
       <div class="topbar-actions">
         <div id="syncPill" class="sync-pill local"><span class="sync-dot"></span><span id="syncText">Mode local</span></div>
-        <button class="button button-primary" id="quick">＋ Nouvelle vente</button>
+        <button class="button button-primary" id="quick" type="button">＋ Nouvelle vente</button>
       </div>
     </header>
 
@@ -62,26 +62,26 @@
           <article class="kpi-card"><div class="kpi-top"><span>Colis à traiter</span><span class="kpi-icon">□</span></div><strong id="pending">0</strong><small>Préparation nécessaire</small></article>
         </div>
         <div class="dashboard-grid">
-          <article class="panel"><div class="panel-heading"><div><h3>Activité récente</h3><p>Dernières ventes enregistrées</p></div><button class="text-button" data-goto="sales">Voir les ventes →</button></div><div id="recent" class="empty-state">Aucune vente pour le moment.</div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Activité récente</h3><p>Dernières ventes enregistrées</p></div><button class="text-button" data-goto="sales" type="button">Voir les ventes →</button></div><div id="recent" class="empty-state">Aucune vente pour le moment.</div></article>
           <article class="panel"><div class="panel-heading"><div><h3>À faire</h3><p>Suivi opérationnel</p></div></div><div id="todo" class="task-list"></div></article>
         </div>
-        <article class="panel"><div class="panel-heading"><div><h3>État du stock</h3><p>Répartition par étape de traitement</p></div><button class="text-button" data-goto="stock">Gérer le stock →</button></div><div id="bars" class="status-summary"></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>État du stock</h3><p>Répartition par étape de traitement</p></div><button class="text-button" data-goto="stock" type="button">Gérer le stock →</button></div><div id="bars" class="status-summary"></div></article>
         <div class="footnote-box">Les opérations Vinted restent manuelles tant qu’aucune intégration officielle n’est activée. L’application ne récupère pas vos annonces ni vos commandes par robot.</div>
       </section>
 
       <section id="stock" class="page">
-        <div class="section-heading"><div><div class="eyebrow">CATALOGUE</div><h2>Stock & articles</h2><p>Retrouvez chaque pièce grâce à sa photo, sa référence et son statut.</p></div><button class="button button-primary" id="newItem">＋ Ajouter un article</button></div>
+        <div class="section-heading"><div><div class="eyebrow">CATALOGUE</div><h2>Stock & articles</h2><p>Retrouvez chaque pièce grâce à sa photo, sa référence et son statut.</p></div><button class="button button-primary" id="newItem" type="button">＋ Ajouter un article</button></div>
         <div class="filter-bar"><input id="stockQ" class="search-input" placeholder="Rechercher un article, une marque, une référence…"><select id="stockF" class="filter-select"><option value="all">Tous les statuts</option><option value="to_post">À poster</option><option value="for_sale">Posté / en vente</option><option value="to_pack">Colis à faire</option><option value="shipped">Colis expédié</option><option value="sold">Vendu</option><option value="paid">Argent reçu</option><option value="archived">Archivé</option></select></div>
         <div id="stockList" class="product-grid"></div>
       </section>
 
       <section id="sales" class="page">
-        <div class="section-heading"><div><div class="eyebrow">ENCAISSEMENTS</div><h2>Ventes</h2><p>Historique des ventes et marges estimées.</p></div><button class="button button-primary" id="newSale">＋ Enregistrer une vente</button></div>
+        <div class="section-heading"><div><div class="eyebrow">ENCAISSEMENTS</div><h2>Ventes</h2><p>Historique des ventes et marges estimées.</p></div><button class="button button-primary" id="newSale" type="button">＋ Enregistrer une vente</button></div>
         <input id="salesQ" class="search-input full-search" placeholder="Rechercher une vente ou une référence…"><div id="salesList" class="record-list"></div>
       </section>
 
       <section id="orders" class="page">
-        <div class="section-heading"><div><div class="eyebrow">PRÉPARATION & EXPÉDITION</div><h2>Commandes</h2><p>Suivez chaque colis jusqu’à la réception du paiement.</p></div><button class="button button-primary" id="newOrder">＋ Nouvelle commande</button></div>
+        <div class="section-heading"><div><div class="eyebrow">PRÉPARATION & EXPÉDITION</div><h2>Commandes</h2><p>Suivez chaque colis jusqu’à la réception du paiement.</p></div><button class="button button-primary" id="newOrder" type="button">＋ Nouvelle commande</button></div>
         <div class="filter-bar"><input id="ordersQ" class="search-input" placeholder="Article, acheteur, référence…"><select id="ordersF" class="filter-select"><option value="all">Tous les statuts</option><option value="to_pack">Colis à faire</option><option value="shipped">Colis expédié</option><option value="sold">Vendu</option><option value="paid">Argent reçu</option></select></div><div id="ordersList" class="record-list"></div>
       </section>
 
@@ -92,7 +92,7 @@
       </section>
 
       <section id="expenses" class="page">
-        <div class="section-heading"><div><div class="eyebrow">SUIVI FINANCIER</div><h2>Achats & dépenses</h2><p>Gardez une trace des dépenses liées à votre activité.</p></div><button class="button button-primary" id="newExpense">＋ Ajouter une dépense</button></div>
+        <div class="section-heading"><div><div class="eyebrow">SUIVI FINANCIER</div><h2>Achats & dépenses</h2><p>Gardez une trace des dépenses liées à votre activité.</p></div><button class="button button-primary" id="newExpense" type="button">＋ Ajouter une dépense</button></div>
         <div class="kpis two"><article class="kpi-card"><div class="kpi-top"><span>Total des dépenses</span><span class="kpi-icon">€</span></div><strong id="expenseTotal">0 €</strong></article><article class="kpi-card"><div class="kpi-top"><span>Achats de vêtements</span><span class="kpi-icon">▦</span></div><strong id="purchaseTotal">0 €</strong></article></div><div id="expensesList" class="record-list"></div>
       </section>
 
@@ -104,20 +104,20 @@
 
       <section id="team" class="page">
         <div class="section-heading"><div><div class="eyebrow">COLLABORATION</div><h2>Équipe</h2><p>Deux personnes peuvent gérer le même espace depuis plusieurs appareils.</p></div></div>
-        <article class="panel form-panel"><div class="form-grid"><label>Nom du membre 1<input id="m1" placeholder="Prénom / nom"></label><label>Nom du membre 2<input id="m2" placeholder="Prénom / nom"></label></div><button class="button button-primary" id="saveTeam">Enregistrer l’équipe</button></article>
+        <article class="panel form-panel"><div class="form-grid"><label>Nom du membre 1<input id="m1" placeholder="Prénom / nom"></label><label>Nom du membre 2<input id="m2" placeholder="Prénom / nom"></label></div><button class="button button-primary" id="saveTeam" type="button">Enregistrer l’équipe</button></article>
         <div class="footnote-box">Les noms attribuent les opérations. Pour que les deux téléphones partagent les mêmes données en temps réel, chaque personne doit se connecter avec son propre compte au même espace cloud.</div>
       </section>
 
       <section id="settings" class="page">
         <div class="section-heading"><div><div class="eyebrow">PRÉFÉRENCES & PROTECTION</div><h2>Paramètres</h2><p>Sauvegarde automatique, accès partagé et sécurité.</p></div></div>
-        <article class="panel"><div class="panel-heading"><div><h3>Sauvegarde automatique</h3><p>Une copie locale est créée automatiquement après vos modifications.</p></div><span class="status-chip positive" id="backupStatus">Active</span></div><div class="settings-line"><div><strong>Dernière sauvegarde locale</strong><small id="lastBackup">En attente de la première sauvegarde…</small></div><button class="button button-secondary" id="backupNow">Sauvegarder maintenant</button></div><div id="backupList" class="backup-list"></div><div class="settings-actions"><button class="button button-secondary" id="export">Exporter une sauvegarde</button><label class="button button-secondary file-button">Importer une sauvegarde<input type="file" id="import" accept=".json,application/json"></label></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Sauvegarde automatique</h3><p>Une copie locale est créée automatiquement après vos modifications.</p></div><span class="status-chip positive" id="backupStatus">Active</span></div><div class="settings-line"><div><strong>Dernière sauvegarde locale</strong><small id="lastBackup">En attente de la première sauvegarde…</small></div><button class="button button-secondary" id="backupNow" type="button">Sauvegarder maintenant</button></div><div id="backupList" class="backup-list"></div><div class="settings-actions"><button class="button button-secondary" id="export" type="button">Exporter une sauvegarde</button><label class="button button-secondary file-button">Importer une sauvegarde<input type="file" id="import" accept=".json,application/json"></label></div></article>
         <article class="panel"><div class="panel-heading"><div><h3>Synchronisation entre téléphones</h3><p>Connexion sécurisée à votre espace Supabase. Les deux membres utilisent le même identifiant d’espace.</p></div><span class="status-chip" id="cloudStatus">Non configurée</span></div>
           <div class="form-grid cloud-config"><label>URL du projet Supabase<input id="cloudUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="url"></label><label>Clé publique anon / publishable<input id="cloudKey" type="password" placeholder="Clé publique du projet" autocomplete="off"></label><label class="wide-field">Identifiant de l’espace partagé<input id="workspaceId" placeholder="UUID de l’espace de travail" autocomplete="off"></label></div>
           <div class="form-grid cloud-login"><label>E-mail du compte<input id="cloudEmail" type="email" placeholder="adresse@email.com" autocomplete="email"></label><label>Mot de passe<input id="cloudPassword" type="password" placeholder="Mot de passe du compte" autocomplete="current-password"></label></div>
-          <div class="settings-actions"><button class="button button-secondary" id="saveCloudConfig">Enregistrer la configuration</button><button class="button button-primary" id="connectCloud">Se connecter et synchroniser</button><button class="button button-danger" id="disconnectCloud" hidden>Déconnexion</button></div>
+          <div class="settings-actions"><button class="button button-secondary" id="saveCloudConfig" type="button">Enregistrer la configuration</button><button class="button button-primary" id="connectCloud" type="button">Se connecter et synchroniser</button><button class="button button-danger" id="disconnectCloud" hidden type="button">Déconnexion</button></div>
           <p id="cloudMessage" class="helper-text">La synchronisation multi-appareils nécessite de créer votre projet Supabase et d’exécuter le script SQL fourni avec cette version.</p>
         </article>
-        <article class="panel"><div class="panel-heading"><div><h3>Nom de l’activité</h3><p>Personnalisez votre espace de gestion.</p></div></div><div class="settings-line"><input id="business" placeholder="Nom de votre boutique"><button class="button button-secondary" id="saveSettings">Enregistrer</button></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Nom de l’activité</h3><p>Personnalisez votre espace de gestion.</p></div></div><div class="settings-line"><input id="business" placeholder="Nom de votre boutique"><button class="button button-secondary" id="saveSettings" type="button">Enregistrer</button></div></article>
         <article class="panel danger-panel"><div class="panel-heading"><div><h3>Réinitialiser les données de cet appareil</h3><p>Cette opération est définitive pour les données locales de ce navigateur. Elle ne supprime pas automatiquement les données cloud.</p></div></div><button type="button" class="button button-danger" id="reset">Effacer les données locales</button></article>
       </section>
     </main>
@@ -126,7 +126,6 @@
 
   <dialog id="dlg" class="modal"><form id="form"><div class="modal-head"><div><div class="eyebrow">GESTION DES DONNÉES</div><h2 id="modalTitle"></h2></div><button type="button" value="cancel" class="icon-button close-modal" id="closeModal" aria-label="Fermer">×</button></div><div id="fields" class="form-grid modal-fields"></div><div class="modal-actions"><button type="button" class="button button-secondary" id="cancelModal">Annuler</button><button type="submit" class="button button-primary" id="save">Enregistrer</button></div></form></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
